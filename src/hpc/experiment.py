@@ -8,7 +8,6 @@ import pcn
 from torch.utils.data import DataLoader, TensorDataset
 import torch.nn as nn
 from hpc import utils
-import numpy as np
 
 def main(cf):
     
@@ -51,9 +50,6 @@ def main(cf):
     indices = torch.triu_indices(cf.N_patterns, cf.N_patterns, offset=1)
     R = torch.corrcoef(ca3).abs()
     avg_corr = R[indices[0], indices[1]].mean().item()
-
-    # Dimensionality
-    # n_dims = utils.dimensionality(ca3_train)
 
     # Validation error        
     train_tensordataset = TensorDataset(ca3_train, ec_train)
@@ -135,8 +131,9 @@ if __name__ == "__main__":
     cf.f_dg = args.f_dg
     cf.f_ca3 = args.f_ca3
 
-    cf.act_fn = torch.relu
-    cf.N_patterns = 640  
+    cf.act_fn1 = torch.relu
+    cf.act_fn2 = torch.heaviside
+    cf.N_patterns = 64
     cf.lr = args.lr
     cf.n_epochs = args.n_epochs
     cf.batch_size = 64
